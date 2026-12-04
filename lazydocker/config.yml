@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://json.schemastore.org/lazydocker.json
+
+gui:
+  border: rounded
+  theme:
+    activeBorderColor:
+      - blue
+      - bold
+    inactiveBorderColor:
+      - default
+    optionsTextColor:
+      - blue
+
+logs:
+  timestamps: true
+  since: "60m"
+
+commandTemplates:
+  dockerCompose: docker compose
