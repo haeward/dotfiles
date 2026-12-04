@@ -1,0 +1,93 @@
+[init]
+    defaultBranch = main
+
+[core]
+    editor = nvim
+    pager = delta
+    autocrlf = input
+    quotepath = false
+    fsmonitor = true
+    untrackedCache = true
+
+[interactive]
+    diffFilter = delta --color-only
+
+[pull]
+    rebase = true
+
+[rebase]
+    autoStash = true
+    autoSquash = true
+
+[push]
+    autoSetupRemote = true
+
+[fetch]
+    prune = true
+
+[branch]
+    sort = -committerdate
+
+[merge]
+    conflictstyle = zdiff3
+
+[rerere]
+    enabled = true
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+    tool = difftastic
+
+[difftool]
+    prompt = false
+
+[difftool "difftastic"]
+    cmd = difft "$LOCAL" "$REMOTE"
+
+[pager]
+    difftool = true
+
+[help]
+    autocorrect = prompt
+
+[alias]
+    dft = difftool
+    dlog = -c diff.external=difft log -p --ext-diff
+
+[delta]
+    features = catppuccin-mocha
+    navigate = true
+    line-numbers = true
+    hyperlinks = true
+
+[delta "catppuccin-mocha"]
+    dark = true
+    syntax-theme = Catppuccin Mocha
+    blame-palette = "#1e1e2e #181825 #11111b #313244 #45475a"
+    commit-decoration-style = "#6c7086" bold box ul
+    file-style = "#cdd6f4"
+    file-decoration-style = "#6c7086"
+    hunk-header-style = file line-number syntax
+    hunk-header-file-style = bold "#89b4fa"
+    hunk-header-line-number-style = bold "#a6adc8"
+    hunk-header-decoration-style = "#6c7086" box ul
+    line-numbers-left-style = "#6c7086"
+    line-numbers-right-style = "#6c7086"
+    line-numbers-minus-style = bold "#f38ba8"
+    line-numbers-plus-style = bold "#a6e3a1"
+    line-numbers-zero-style = "#6c7086"
+    minus-style = syntax "#3e2e40"
+    minus-non-emph-style = syntax "#3e2e40"
+    minus-emph-style = bold syntax "#5e3f53"
+    minus-empty-line-marker-style = syntax "#3e2e40"
+    plus-style = syntax "#323c3f"
+    plus-non-emph-style = syntax "#323c3f"
+    plus-emph-style = bold syntax "#475951"
+    plus-empty-line-marker-style = syntax "#323c3f"
+    zero-style = syntax
+    whitespace-error-style = "#f38ba8" reverse
+
+# local settings
+[include]
+    path = config.local

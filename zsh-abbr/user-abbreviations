@@ -1,0 +1,38 @@
+# Git & Diff
+abbr 'lg'='lazygit'
+abbr 'gs'='git status -sb'
+abbr 'ga'='git add'
+abbr 'gaa'='git add --all'
+abbr 'gc'='git commit -m "%"'
+abbr 'gca'='git commit --amend --no-edit'
+abbr 'gd'='git diff'
+abbr 'gds'='git diff --staged'
+abbr 'gdt'='GIT_EXTERNAL_DIFF=difft git diff'
+abbr 'gl'='git log --oneline -n 20'
+abbr 'gp'='git push'
+abbr 'gpl'='git pull --rebase'
+abbr 'gsw'='git switch'
+abbr 'gswc'='git switch -c'
+
+# Containers & DB
+abbr 'lzd'='lazydocker'
+abbr 'lzq'='lazysql'
+abbr 'dc'='docker compose'
+abbr 'dcu'='docker compose up -d'
+abbr 'dcd'='docker compose down'
+abbr 'dcl'='docker compose logs -f --tail=100'
+
+# Modern CLI & Maintenance
+abbr 'oux'='ouch decompress'
+abbr 'ouc'='ouch compress'
+abbr 'bup'='brew update && brew upgrade'
+abbr 'mup'='mise upgrade'
+
+# Global pipes (uppercase to avoid accidental expansion)
+abbr -g 'J'='| jq'
+abbr -g 'Y'='| yq'
+abbr -g 'B'='| bat'
+abbr -g 'G'='| rg'
+abbr -g 'C'='| pbcopy'
+abbr -g 'H'='| head -n 30'
+abbr -g 'T'='| tail -n 30'

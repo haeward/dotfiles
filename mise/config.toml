@@ -1,0 +1,22 @@
+[tools]
+bun = "latest"
+go = "1.27"
+java = "temurin-25"
+maven = "3"
+mr-boxington = { version = "latest", workflow = "release.yml@refs/heads/main" }
+node = "lts"
+pnpm = "latest"
+python = "3.15"
+rust = { version = "latest", mr_boxington = true }
+usage = "latest"
+uv = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "python", "java"]
+
+[settings.go]
+set_gobin = false
+
+[settings.rust]
+cargo_home = "~/.local/share/cargo"
+rustup_home = "~/.local/share/rustup"

@@ -1,0 +1,70 @@
+# Get editor completions based on the config schema
+"$schema" = "https://starship.rs/config-schema.json"
+
+# Keep the prompt compact and two-line.
+add_newline = true
+scan_timeout = 100
+
+format = "[╭─](fg:#6B7280) $os${custom.parent_dir}$directory$git_branch$git_status$cmd_duration\n$character"
+
+[os]
+disabled = false
+style = "fg:#E5E9F0"
+format = "[$symbol]($style) [|](bold fg:#EBCB8B) "
+
+[os.symbols]
+Macos = ""
+
+[directory]
+style = "bold fg:#6FD0FF"
+format = "[$path]($style) "
+truncation_length = 1
+truncation_symbol = ""
+truncate_to_repo = false
+
+[git_branch]
+symbol = " "
+style = "bold fg:#9BE166"
+format = "[on ](fg:#A0A8B8)[$symbol$branch]($style) "
+
+[git_status]
+style = "fg:#EBCB8B"
+format = "[$all_status$ahead_behind]($style) "
+conflicted = "⚠"
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
+untracked = "?"
+stashed = "≡"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+typechanged = "≈"
+
+[character]
+success_symbol = "[╰─](fg:#6B7280)"
+error_symbol = "[╰─](bold fg:#F87171)"
+
+[cmd_duration]
+min_time = 2000
+style = "fg:#A0A8B8"
+format = "[took $duration]($style) "
+
+[custom.parent_dir]
+command = '''
+p="$PWD"
+case "$p" in
+  "$HOME") p="~" ;;
+  "$HOME"/*) p="~${p#"$HOME"}" ;;
+esac
+case "$p" in
+  /|~) printf '  ' ;;
+  */*) printf '  %s/' "${p%/*}" ;;
+  *) printf '  ' ;;
+esac
+'''
+when = true
+shell = ["sh"]
+style = "fg:#7AB6D4"
+format = "[$output]($style)"

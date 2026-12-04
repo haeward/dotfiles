@@ -1,0 +1,16 @@
+# Local-only mode
+auto_sync = false
+update_check = false
+
+# Compact UI matching fzf height
+style = "compact"
+inline_height = 20
+show_preview = true
+
+# Search behavior
+search_mode = "fuzzy"
+filter_mode = "global"
+
+# Auto-filter commands containing API keys / tokens
+secrets_filter = true
+enter_accept = true

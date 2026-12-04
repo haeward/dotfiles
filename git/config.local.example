@@ -1,0 +1,22 @@
+# Copy to ~/.config/git/config.local and fill in your personal details.
+[user]
+    name = Your Name
+    email = you@example.com
+    signingkey = ssh-ed25519 AAAA...
+
+[gpg]
+    format = ssh
+
+[gpg "ssh"]
+    program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+
+[commit]
+    gpgsign = true
+
+[credential "https://github.com"]
+    helper =
+    helper = !/opt/homebrew/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+    helper =
+    helper = !/opt/homebrew/bin/gh auth git-credential
