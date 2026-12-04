@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+._*
+
+# Logs & runtime
+*.log
+
+# Local & machine-specific overrides
+*.local
+
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.secret
+*credentials*
+id_rsa*
+id_ed25519*

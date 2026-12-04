@@ -1,0 +1,3 @@
+--no-folding
+--ignore=\.example$
+--ignore=\.DS_Store$
