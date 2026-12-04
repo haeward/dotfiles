@@ -4,6 +4,7 @@
 # Keep the prompt compact and two-line.
 add_newline = true
 scan_timeout = 100
+command_timeout = 1500
 
 format = "[╭─](fg:#6B7280) $os${custom.parent_dir}$directory$git_branch$git_status$cmd_duration\n$character"
 
