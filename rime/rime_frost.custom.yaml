@@ -1,0 +1,3 @@
+# 关闭白霜全拼的 u 拆字入口
+patch:
+  "recognizer/patterns/radical_lookup": null
