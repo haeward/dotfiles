@@ -1,3 +1,21 @@
-# 关闭白霜全拼的 u 拆字入口
 patch:
+  # 关闭白霜全拼的 u 拆字入口
   "recognizer/patterns/radical_lookup": null
+
+  # 在翻页快捷键之前识别 foo-bar、feature/foo-bar 和 key=value。
+  # 保留句号和数字选词，输入文件名或 abc123 时可在字母后轻按右 Shift。
+  "recognizer/patterns/identifier": '^[A-Za-z][A-Za-z/]*[-=][-A-Za-z0-9_=/]*$'
+  "key_binder/bindings/+":
+    - { when: has_menu, accept: Control+minus, send: Page_Up }
+    - { when: has_menu, accept: Control+equal, send: Page_Down }
+
+  # 用 v= 或 V= 触发计算器，让 vim、vue 等词走英文词库
+  "recognizer/patterns/calculator": '^[Vv]=.*$'
+  # 白霜最后一个翻译器是 calculator。换用同包的 calc_translator，
+  # 只处理 calculator 标签，并避免函数名未输完时产生 Lua 错误。
+  "engine/translators/@last": "lua_translator@*calc_translator"
+  "calculator/prefix": "v="
+  "calculator/show_prefix": true
+
+  # 略高于拼音的 1.2，保留白霜对部分易冲突英文词的降权
+  "melt_eng/initial_quality": 1.21
