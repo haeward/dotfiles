@@ -52,11 +52,11 @@ stow -R -t ~ zsh
 
 ## Rime on macOS
 
-The Brewfile installs Squirrel. On a new Mac, copy the contents of the [tested Rime Frost revision](https://github.com/gaboolic/rime-frost/tree/b356b525200627201730b0f13f52a6b7a1500193) into `~/Library/Rime/`, preserving any existing `*.custom.yaml` links. Run `./install.sh rime` from this repository and choose **Deploy** from the Squirrel menu. The three patches depend on Frost's dictionaries and Lua scripts.
+1. On the old Mac, choose **Sync user data** in Squirrel.
+2. On the new Mac, run `./bootstrap.sh` to install Squirrel via Homebrew and link the configuration. Install the latest [Rime Frost](https://github.com/gaboolic/rime-frost#如何安装配置文件路径) into `~/Library/Rime/`, keeping the `*.custom.yaml` links. Choose **Deploy**.
+3. Copy the old Mac's [sync folder](https://github.com/rime/home/wiki/UserGuide#同步用戶資料) (default `~/Library/Rime/sync/`) to the same location on the new Mac. Choose **Sync user data** to restore learned words and frequencies.
 
-To change themes, set `style.color_scheme` and `style.color_scheme_dark` under `patch` in [squirrel.custom.yaml](rime/squirrel.custom.yaml), then deploy again. Use `poi` / `poi_dark` (default), `eva` / `eva_dark`, or `macos` / `macos_dark`.
-
-Use [Rime's user data sync](https://github.com/rime/home/wiki/UserGuide#同步用戶資料) to transfer learned vocabulary privately. Keep `sync/`, `*.userdb/`, `build/`, `user.yaml`, and `installation.yaml` out of Git. Back up personal changes to `custom_phrase.txt` separately.
+To switch themes, set `color_scheme` and `color_scheme_dark` in [squirrel.custom.yaml](rime/squirrel.custom.yaml) to `poi` / `poi_dark` (default), `eva` / `eva_dark`, or `macos` / `macos_dark`, then redeploy.
 
 ## Local Overrides (`*.local`)
 
