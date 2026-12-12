@@ -2,6 +2,28 @@
 # encoding: utf-8
 
 patch:
+  # Start in Chinese mode
+  "app_options/com.google.antigravity/ascii_mode": false
+  "app_options/com.hezongyidev.Bob/ascii_mode": false
+  "app_options/com.openai.codex/ascii_mode": false  # ChatGPT
+  "app_options/com.deepseek.dsh/ascii_mode": false  # DeepSeek Harness
+  "app_options/com.google.GeminiMacOS/ascii_mode": false
+  "app_options/net.imput.helium/ascii_mode": false
+  "app_options/md.obsidian/ascii_mode": false
+  "app_options/com.apple.reminders/ascii_mode": false
+  "app_options/com.apple.Safari/ascii_mode": false
+  "app_options/ru.keepcoder.Telegram/ascii_mode": false
+  "app_options/com.tencent.xinWeChat/ascii_mode": false
+
+  # Start in English mode
+  "app_options/com.anysphere.sand/ascii_mode": true  # Grok Bot
+  "app_options/dev.kdrag0n.MacVirt/ascii_mode": true  # OrbStack
+  "app_options/com.superlogical.rex/ascii_mode": true
+  "app_options/com.apple.systempreferences/ascii_mode": true
+  "app_options/com.abueammar.tinycast/ascii_mode": true
+  "app_options/app.yaak.desktop/ascii_mode": true
+  "app_options/dev.zed.Zed/ascii_mode": true
+
   style:
     color_scheme: macos14
     color_scheme_dark: macos14_dark
