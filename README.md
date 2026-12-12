@@ -18,7 +18,7 @@ Personal macOS dotfiles managed with [GNU Stow](https://www.gnu.org/software/sto
 ./bootstrap.sh --proxy http://127.0.0.1:<port>
 ```
 
-`bootstrap.sh` checks GitHub connectivity, installs Xcode CLT, Homebrew + `Brewfile`, standalone `mise`, links all dotfiles via `./install.sh --backup`, installs `mise` runtimes and Yazi packages, and applies `os/darwin/defaults.sh`. Pass `--skip-brew`, `--skip-mise`, `--skip-yazi`, or `--skip-defaults` to skip individual stages.
+`bootstrap.sh` checks GitHub connectivity, installs Xcode CLT, Homebrew + `Brewfile`, standalone `mise`, links all dotfiles via `./install.sh --backup`, deploys Rime Frost, installs `mise` runtimes and Yazi packages, and applies `os/darwin/defaults.sh`. Pass `--skip-brew`, `--skip-rime`, `--skip-mise`, `--skip-yazi`, or `--skip-defaults` to skip individual stages.
 
 ## Linking Configs Only
 
@@ -49,6 +49,14 @@ stow -R -t ~ zsh
 ```
 
 > **Note:** If target files already exist in `$HOME` (not symlinks), pass `--backup` (or remove them) before running `./install.sh`. If a multi-package run fails or is interrupted mid-way, moved backup files are restored automatically while packages already linked remain in place and can be safely re-run.
+
+## Rime on macOS
+
+`./bootstrap.sh` installs Squirrel via Homebrew, links the patches, and deploys the [latest stable Rime Frost release](https://github.com/gaboolic/rime-frost/releases/latest) on a fresh Mac. Run `./os/darwin/rime.sh` to repeat just the setup after installing Squirrel and Stow. It reuses existing Frost files.
+
+To migrate learned words and frequencies, choose **Sync user data** on the old Mac. After bootstrap, copy the [sync folder](https://github.com/rime/home/wiki/UserGuide#同步用戶資料) (default `~/Library/Rime/sync/`) to the new Mac and sync again.
+
+To switch themes, set `color_scheme` and `color_scheme_dark` in [squirrel.custom.yaml](rime/squirrel.custom.yaml) to `poi` / `poi_dark` (default), `eva` / `eva_dark`, or `macos` / `macos_dark`, then redeploy.
 
 ## Local Overrides (`*.local`)
 

@@ -13,6 +13,6 @@ patch:
     switch_key:
       Caps_Lock: clear
       Shift_L: commit_code
-      Shift_R: noop
+      Shift_R: inline_ascii  # 输入中轻按右 Shift 临时切到英文，回车后恢复中文
       Control_L: noop
       Control_R: noop
