@@ -50,6 +50,14 @@ stow -R -t ~ zsh
 
 > **Note:** If target files already exist in `$HOME` (not symlinks), pass `--backup` (or remove them) before running `./install.sh`. If a multi-package run fails or is interrupted mid-way, moved backup files are restored automatically while packages already linked remain in place and can be safely re-run.
 
+## Rime on macOS
+
+The Brewfile installs Squirrel. On a new Mac, copy the contents of the [tested Rime Frost revision](https://github.com/gaboolic/rime-frost/tree/b356b525200627201730b0f13f52a6b7a1500193) into `~/Library/Rime/`, preserving any existing `*.custom.yaml` links. Run `./install.sh rime` from this repository and choose **Deploy** from the Squirrel menu. The three patches depend on Frost's dictionaries and Lua scripts.
+
+To change themes, set `style.color_scheme` and `style.color_scheme_dark` under `patch` in [squirrel.custom.yaml](rime/squirrel.custom.yaml), then deploy again. Use `poi` / `poi_dark` (default), `eva` / `eva_dark`, or `macos` / `macos_dark`.
+
+Use [Rime's user data sync](https://github.com/rime/home/wiki/UserGuide#同步用戶資料) to transfer learned vocabulary privately. Keep `sync/`, `*.userdb/`, `build/`, `user.yaml`, and `installation.yaml` out of Git. Back up personal changes to `custom_phrase.txt` separately.
+
 ## Local Overrides (`*.local`)
 
 Machine-specific settings and secrets are kept out of version control (ignored via `.gitignore`):
