@@ -2,6 +2,11 @@ patch:
   # 关闭白霜全拼的 u 拆字入口
   "recognizer/patterns/radical_lookup": null
 
+  # 将 / 作为分隔符，前后均可输入拼音。保留反引号辅助码和 /、÷ 候选。
+  "speller/alphabet": 'zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA`'
+  # 仅保留 /0 至 /10 的数字符号，避免 / 加字母被当作符号指令。
+  "recognizer/patterns/punct": '^/([0-9]|10)$'
+
   # 在翻页快捷键之前识别 foo-bar、feature/foo-bar 和 key=value。
   # 保留句号和数字选词，输入文件名或 abc123 时可在字母后轻按右 Shift。
   "recognizer/patterns/identifier": '^[A-Za-z][A-Za-z/]*[-=][-A-Za-z0-9_=/]*$'
