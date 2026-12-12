@@ -7,6 +7,7 @@ INSTALL_SCRIPT="$REPO_ROOT/install.sh"
 DARWIN_DEFAULTS="$REPO_ROOT/os/darwin/defaults.sh"
 
 SKIP_BREW=0
+SKIP_RIME=0
 SKIP_MISE=0
 SKIP_YAZI=0
 SKIP_DEFAULTS=0
@@ -27,13 +28,15 @@ Cold-start a fresh macOS machine:
   3. Install Homebrew and packages from Brewfile
   4. Install mise (standalone)
   5. Back up conflicts and symlink dotfiles via ./install.sh --backup
-  6. Install global runtimes via mise
-  7. Install Yazi plugins & flavors via ya
-  8. Apply macOS defaults via os/darwin/defaults.sh
+  6. Install Rime Frost if missing and deploy Squirrel
+  7. Install global runtimes via mise
+  8. Install Yazi plugins & flavors via ya
+  9. Apply macOS defaults via os/darwin/defaults.sh
 
 Options:
   --proxy URL      Use HTTP/SOCKS5 proxy for CLI downloads (e.g. http://127.0.0.1:<port>)
   --skip-brew      Skip Homebrew & Brewfile installation
+  --skip-rime      Skip Frost installation and Squirrel deployment
   --skip-mise      Skip mise installation and runtime setup
   --skip-yazi      Skip Yazi plugin/flavor installation
   --skip-defaults  Skip os/darwin/defaults.sh
@@ -53,6 +56,7 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --skip-brew)     SKIP_BREW=1; shift ;;
+    --skip-rime)     SKIP_RIME=1; shift ;;
     --skip-mise)     SKIP_MISE=1; shift ;;
     --skip-yazi)     SKIP_YAZI=1; shift ;;
     --skip-defaults) SKIP_DEFAULTS=1; shift ;;
@@ -92,7 +96,7 @@ retry() {
 }
 
 check_network() {
-  # Skip preflight if all network-dependent steps are disabled
+  # Rime handles its own download and can redeploy an existing setup offline.
   if (( SKIP_BREW && SKIP_MISE && SKIP_YAZI )); then
     return 0
   fi
@@ -272,6 +276,13 @@ main() {
 
   link_dotfiles
 
+  if (( ! SKIP_RIME )); then
+    if ! "$REPO_ROOT/os/darwin/rime.sh"; then
+      warn "Rime setup failed."
+      FAILED_STEPS+=("./os/darwin/rime.sh")
+    fi
+  fi
+
   if (( ! SKIP_MISE )); then
     run_mise_install
   fi
@@ -286,7 +297,7 @@ main() {
 
   if (( ${#FAILED_STEPS[@]} > 0 )); then
     echo "" >&2
-    warn "Bootstrap finished with partial failures. After fixing network/App Store sign-in, re-run:"
+    warn "Bootstrap finished with partial failures. Resolve the errors above and re-run:"
     for cmd in "${FAILED_STEPS[@]}"; do
       printf '  %s\n' "$cmd" >&2
     done
@@ -297,8 +308,7 @@ main() {
 
 Bootstrap complete! Next manual steps:
   1. Copy git/config.local.example -> ~/.config/git/config.local and fill in identity/signing key.
-  2. Install rime-frost into ~/Library/Rime and redeploy Squirrel if using Rime.
-  3. Restart your terminal (or log out/in for all macOS defaults to take effect).
+  2. Restart your terminal (or log out/in for all macOS defaults to take effect).
 EOF
 }
 

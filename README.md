@@ -18,7 +18,7 @@ Personal macOS dotfiles managed with [GNU Stow](https://www.gnu.org/software/sto
 ./bootstrap.sh --proxy http://127.0.0.1:<port>
 ```
 
-`bootstrap.sh` checks GitHub connectivity, installs Xcode CLT, Homebrew + `Brewfile`, standalone `mise`, links all dotfiles via `./install.sh --backup`, installs `mise` runtimes and Yazi packages, and applies `os/darwin/defaults.sh`. Pass `--skip-brew`, `--skip-mise`, `--skip-yazi`, or `--skip-defaults` to skip individual stages.
+`bootstrap.sh` checks GitHub connectivity, installs Xcode CLT, Homebrew + `Brewfile`, standalone `mise`, links all dotfiles via `./install.sh --backup`, deploys Rime Frost, installs `mise` runtimes and Yazi packages, and applies `os/darwin/defaults.sh`. Pass `--skip-brew`, `--skip-rime`, `--skip-mise`, `--skip-yazi`, or `--skip-defaults` to skip individual stages.
 
 ## Linking Configs Only
 
@@ -52,9 +52,9 @@ stow -R -t ~ zsh
 
 ## Rime on macOS
 
-1. On the old Mac, choose **Sync user data** in Squirrel.
-2. On the new Mac, run `./bootstrap.sh` to install Squirrel via Homebrew and link the configuration. Install the latest [Rime Frost](https://github.com/gaboolic/rime-frost#如何安装配置文件路径) into `~/Library/Rime/`, keeping the `*.custom.yaml` links. Choose **Deploy**.
-3. Copy the old Mac's [sync folder](https://github.com/rime/home/wiki/UserGuide#同步用戶資料) (default `~/Library/Rime/sync/`) to the same location on the new Mac. Choose **Sync user data** to restore learned words and frequencies.
+`./bootstrap.sh` installs Squirrel via Homebrew, links the patches, and deploys the [latest stable Rime Frost release](https://github.com/gaboolic/rime-frost/releases/latest) on a fresh Mac. Run `./os/darwin/rime.sh` to repeat just the setup after installing Squirrel and Stow. It reuses existing Frost files.
+
+To migrate learned words and frequencies, choose **Sync user data** on the old Mac. After bootstrap, copy the [sync folder](https://github.com/rime/home/wiki/UserGuide#同步用戶資料) (default `~/Library/Rime/sync/`) to the new Mac and sync again.
 
 To switch themes, set `color_scheme` and `color_scheme_dark` in [squirrel.custom.yaml](rime/squirrel.custom.yaml) to `poi` / `poi_dark` (default), `eva` / `eva_dark`, or `macos` / `macos_dark`, then redeploy.
 
